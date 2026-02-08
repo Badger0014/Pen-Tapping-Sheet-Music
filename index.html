@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pen Tap Sheet Generator</title>
+<style>
+  body {
+    font-family: monospace;
+    background: #111;
+    color: #0f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+  h1 { margin-bottom: 5px; }
+  h2 { margin-top: 0; }
+  input, select, button {
+    padding: 8px;
+    margin: 5px;
+    font-size: 1em;
+  }
+  .sheet {
+    background: #222;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 600px;
+  }
+  .bar {
+    margin: 8px 0;
+    font-size: 1.2em;
+  }
+</style>
+</head>
+<body>
+
+<h1>🎵 Pen Tap Sheet Generator</h1>
+<h2>AI-style Pen Tap for Popular Songs</h2>
+
+<input type="text" id="songInput" placeholder="Enter song name (e.g. Riptide)">
+<select id="modeSelect">
+  <option value="onehand">One-Hand</option>
+  <option value="twohand">Two-Hand</option>
+</select>
+<button onclick="generateSheet()">Generate Sheet</button>
+
+<div class="sheet" id="sheetContainer"></div>
+
+<script>
+const patterns = {
+  onehand: [
+    [1,2,3,2],
+    [1,2,8,2],
+    [1,2,3,2],
+    [1,8,2,8],
+    [2,2,1,2]
+  ],
+  twohand: [
+    [1,2,3,2],
+    [5,4,6,4],
+    [1,2,3,2],
+    [5,4,7,4],
+    [2,2,1,2]
+  ]
+};
+
+function generateSheet() {
+  const song = document.getElementById('songInput').value || "Unknown Song";
+  const mode = document.getElementById('modeSelect').value;
+  const container = document.getElementById('sheetContainer');
+  container.innerHTML = `<h3>${song} - ${mode === 'onehand' ? 'One-Hand' : 'Two-Hand'} Version</h3>`;
+
+  patterns[mode].forEach(bar => {
+    const barDiv = document.createElement('div');
+    barDiv.className = 'bar';
+    barDiv.textContent = "| " + bar.join(" ") + " |";
+    container.appendChild(barDiv);
+  });
+}
+</script>
+
+</body>
+</html>
